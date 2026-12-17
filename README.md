@@ -25,7 +25,9 @@ reverse-engineered the LHPL protocol and implemented the CUPS filter
 
 - Ubuntu 26.04.1 LTS, CUPS 2.4.16, Ghostscript 10.06.0
 - Lenovo LJ2268 over USB, USB ID `17ef:5439`
-- A4, 600 dpi, single-sided (duplex is not supported by this printer)
+- A4 and A5 (148 x 210 mm), 600 dpi, single-sided (duplex is not supported by this printer)
+- A5 test page and a real A4-designed worksheet printed successfully on A5 paper
+- A4 output is byte-for-byte identical before and after the A5 patch
 - Both the standard test page and a "Hello World" page printed successfully
 - Upstream `rastertoricohlhpl` was built and tested on this machine
 
@@ -80,13 +82,26 @@ Options:
   filter: `application/vnd.cups-raster → rastertoricohlhpl`.
 - **foomatic**: a PPD using CUPS's `foomatic-rip` plus Ghostscript, which is the
   exact chain verified on Ubuntu 26.04 while working around a no-root filter
-  permission restriction. It uses A4 at 600 dpi.
+  permission restriction. It supports A4 and A5 at 600 dpi.
 
 If the default variant does not print on your system, try:
 
 ```bash
 sudo ./install.sh --variant foomatic
 ```
+
+## A5 support
+
+A5 (148 x 210 mm) is supported and was physically verified. The installer
+applies `patches/upstream-lhpl-a5.patch` to upstream `rastertoricohlhpl.c`:
+
+- the physical page size in the `@sp` header is derived from the CUPS raster
+  instead of being hardcoded to A4 (A5 becomes 1480 x 2100 in 0.1 mm units),
+- narrower paper is fed centered on the A4-width path, so the raster is shifted
+  horizontally by half the width difference (31 mm for A5).
+
+Keep `*FoomaticRIPCommandLine` without `-sPAPERSIZE=a4`; otherwise Ghostscript
+would render every page as A4 regardless of the selected paper size.
 
 ## Usage
 

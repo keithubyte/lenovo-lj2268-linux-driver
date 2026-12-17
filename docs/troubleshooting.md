@@ -108,7 +108,7 @@ installations normally detach `usblp` automatically.
 ## Known limitations
 
 - LJ2268 is a single-sided printer; duplex is not available.
-- The tested configuration is A4, 600 dpi, grayscale/monochrome.
+- The tested configuration is A4 and A5 at 600 dpi, grayscale/monochrome.
 - 1200 dpi and Letter/Legal are not verified by this project.
 - No official Lenovo Linux driver exists for this model; this is a community
   solution built on the LHPL protocol.

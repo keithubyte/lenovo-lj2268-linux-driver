@@ -54,7 +54,7 @@ esac
 
 [ "$(id -u)" -eq 0 ] || die "This installer must be run as root (sudo). See docs/no-root-install.md for a rootless fallback."
 
-for cmd in gcc git lpadmin lpinfo lpstat; do
+for cmd in gcc git patch lpadmin lpinfo lpstat; do
     command -v "$cmd" >/dev/null 2>&1 || die "Required command not found: $cmd"
 done
 command -v gs >/dev/null 2>&1 || die "Ghostscript not found. Install ghostscript and cups-filters."
@@ -87,6 +87,12 @@ else
     git clone "$UPSTREAM_URL" "$SRC" >/dev/null 2>&1 || die "git clone failed (network or URL problem)"
     git -C "$SRC" checkout --detach "$UPSTREAM_COMMIT" >/dev/null 2>&1 || \
         die "Pinned upstream commit not found: $UPSTREAM_COMMIT"
+fi
+
+PATCH_FILE="$SCRIPT_DIR/patches/upstream-lhpl-a5.patch"
+if [ -f "$PATCH_FILE" ] && ! grep -q "LHPL_REF_WIDTH_01MM" "$SRC/rastertoricohlhpl.c"; then
+    echo "Applying A5 page-size patch ..."
+    ( cd "$SRC" && patch -p1 --batch --forward < "$PATCH_FILE" ) || die "Failed to apply A5 patch"
 fi
 
 echo "Building LHPL filter ..."

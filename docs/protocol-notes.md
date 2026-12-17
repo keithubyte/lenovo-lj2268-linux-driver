@@ -59,6 +59,23 @@ Every frame uses the same checksum rule: `frame[63]` is the XOR of
 Captured sample for a 600 dpi A4 test page: width 5120, height 6820,
 uncompressed size 4,364,800 bytes, compressed length 4,001 bytes.
 
+## Page sizes and A5 positioning
+
+The upstream filter originally hardcoded the A4 physical dimensions (2100 x 2970
+in 0.1 mm units). `patches/upstream-lhpl-a5.patch` derives the physical page
+size from the CUPS raster header (`cupsPageSize`) and uses exact values for
+common sizes:
+
+| Size | Width/height in 0.1 mm | Example raster (600 dpi) |
+|---|---|---|
+| A4 | 2100 x 2970 | 5120 x 6978 |
+| A5 | 1480 x 2100 | 5120 x 4920 |
+
+The LJ2268 feeds narrower paper centered on the A4-width path. Without an
+offset, A5 content is shifted left by half the width difference (31 mm) and the
+left edge is clipped. The patched filter shifts pixel data right by 92 bytes
+(736 px at 600 dpi) for A5; A4 output remains unchanged.
+
 ## Compressed raster
 
 The payload is **ITU-T T.85 single-progression JBIG** with stripe height

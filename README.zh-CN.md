@@ -22,7 +22,9 @@ Lenovo LJ2268 的打包：
 
 - Ubuntu 26.04.1 LTS，CUPS 2.4.16，Ghostscript 10.06.0
 - Lenovo LJ2268 USB，USB ID `17ef:5439`
-- A4、600 dpi、单面（此机型不支持自动双面）
+- A4 和 A5（148×210 mm），600 dpi，单面（此机型不支持自动双面）
+- A5 测试页以及对 A4 排版的实际练字页在 A5 纸上均打印成功
+- A5 补丁前后 A4 输出逐字节一致
 - 测试页和 “Hello World” 均成功出纸
 - 上游 `rastertoricohlhpl` 在本机实际编译并测试通过
 
@@ -75,13 +77,26 @@ sudo ./install.sh --device 'usb://Lenovo/LJ2268?serial=VP00275213VP20052101'
   `application/vnd.cups-raster → rastertoricohlhpl`。
 - **foomatic**：通过 CUPS 的 `foomatic-rip` + Ghostscript 调用过滤器；这是
   在 Ubuntu 26.04 上实际验证过的链路（当时为了绕过无 root 时的过滤器权限限制）。
-  该变体固定为 A4、600 dpi。
+  支持 A4、A5，600 dpi。
 
 如果默认变体在你的系统上没有出纸，可以尝试：
 
 ```bash
 sudo ./install.sh --variant foomatic
 ```
+
+## A5 支持
+
+已支持 A5（148×210 mm）并完成实机验证。安装脚本会对上游 `rastertoricohlhpl.c`
+应用 `patches/upstream-lhpl-a5.patch`：
+
+- `@sp` 页面头中的物理纸张尺寸不再写死 A4，而是从 CUPS raster 读取
+  （A5 为 1480×2100，单位 0.1mm）；
+- 机器把较窄纸张居中放在 A4 走纸宽度上，因此过滤器会把光栅内容水平右移
+  一半的宽度差（A5 为 31mm），避免左侧被裁掉。
+
+请保持 `*FoomaticRIPCommandLine` 中没有 `-sPAPERSIZE=a4`，否则 Ghostscript
+不管选什么纸张都会按 A4 渲染。
 
 ## 使用
 
