@@ -1,0 +1,44 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "1.1"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "LENOVOLJ2268.PPD"
+*Product: "(Lenovo LJ2268)"
+*Manufacturer: "Lenovo"
+*ModelName: "Lenovo LJ2268 LHPL (foomatic-rip)"
+*ShortNickName: "Lenovo LJ2268"
+*NickName: "Lenovo LJ2268 LHPL (foomatic-rip)"
+*1284DeviceID: "MFG:Lenovo;MDL:LJ2268;CMD:GDI;"
+*PSVersion: "(3010.000) 550"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*Throughput: "22"
+*cupsVersion: 2.0
+*cupsFilter: "application/vnd.cups-postscript 0 foomatic-rip"
+*FoomaticRIPCommandLine: "sh -c 'gs -q -dNOPAUSE -dBATCH -sDEVICE=cups -r600 -sPAPERSIZE=a4 -sOutputFile=%stdout -f - | /usr/lib/cups/filter/rastertoricohlhpl'"
+*cupsSNMPSupplies: False
+
+*OpenUI *PageSize/Paper Size: PickOne
+*DefaultPageSize: A4
+*PageSize A4/A4:         "<</PageSize[595 842]>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion: PickOne
+*DefaultPageRegion: A4
+*PageRegion A4/A4:         "<</PageSize[595 842]>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: A4
+*ImageableArea A4/A4:         "10 10 585 832"
+
+*DefaultPaperDimension: A4
+*PaperDimension A4/A4:         "595 842"
+
+*OpenUI *Resolution/Resolution: PickOne
+*DefaultResolution: 600dpi
+*Resolution 600dpi/600 DPI: "<</HWResolution[600 600]>>setpagedevice"
+*CloseUI: *Resolution
+
+*DefaultOutputOrder: Normal
